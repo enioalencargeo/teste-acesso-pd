@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Teste de acesso</title>
+<style>
+  body { font:18px/1.5 system-ui, sans-serif; max-width:520px; margin:0 auto; padding:24px; color:#151a30; background:#fff; }
+  #r { padding:16px; border-radius:12px; background:#eef0fc; font-weight:700; }
+  #r.bom { background:#d9f5e3; } #r.ruim { background:#fde4e6; }
+  button { font:inherit; padding:12px 18px; border:0; border-radius:10px; background:#364197; color:#fff; }
+</style>
+</head>
+<body>
+<h1>Teste de acesso</h1>
+<p id="r" role="status">Testando…</p>
+<button id="b" type="button">Testar de novo</button>
+<script>
+/* Cole aqui o endereço /exec do projeto de teste */
+const API = 'https://script.google.com/macros/s/AKfycbzUawn5izFdAwECKtOSVO17-Jh-Lza2UAqotKo68gMYUgOpkvKbC7BhY9wS-T3QiebOsA/exec';
+async function testar() {
+  const r = document.getElementById('r');
+  r.className = ''; r.textContent = 'Testando…';
+  try {
+    // credentials 'omit': a chamada vai sem a conta Google do navegador, que é a origem do erro
+    const resp = await fetch(API, { method: 'POST', body: '{}', credentials: 'omit' });
+    const d = await resp.json();
+    if (!d.ok) throw new Error('resposta inesperada');
+    r.className = 'bom'; r.textContent = 'FUNCIONOU. O celular falou com o Google sem usar a conta do navegador.';
+  } catch (e) {
+    r.className = 'ruim'; r.textContent = 'NÃO FUNCIONOU: ' + e.message;
+  }
+}
+document.getElementById('b').onclick = testar;
+testar();
+</script>
+</body>
+</html>
